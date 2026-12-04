@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,10 +12,10 @@ dupes = df.index[df.duplicated(keep=False)]
 for idx in dupes:
     issues.append({"row": int(idx)+2, "column": "*", "rule": "DUPLICATE_ROW", "value": ""})
 for idx, value in df["age"].items():
-    if pd.notna(value) and not 18 <= value <= 100:
+    if pd.notna(value) and not 18 <= pd.to_numeric(value, errors="coerce") <= 100:
         issues.append({"row": int(idx)+2, "column": "age", "rule": "RANGE_18_100", "value": value})
 for idx, value in df["email"].items():
-    if pd.notna(value) and "@" not in str(value):
+    if pd.notna(value) and re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", str(value)) is None:
         issues.append({"row": int(idx)+2, "column": "email", "rule": "EMAIL_FORMAT", "value": value})
 log = pd.DataFrame(issues, columns=["row","column","rule","value"])
 out = ROOT / "reports"
