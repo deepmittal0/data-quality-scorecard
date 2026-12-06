@@ -1,12 +1,34 @@
 # Data Quality Scorecard & Validation Framework
 
-![Which rule caught the most rows? Count distinct affected rows for each rule, then rank the rules by impact. rule: EMAIL_FORMAT   ·   affected rows: 2](assets/project-illustration.jpg)
+![Project illustration](assets/project-illustration.jpg)
 
-A compact rule-based quality checker for missing values, duplicate rows, outliers, and malformed email values.
+A rule-based Python data-quality checker that identifies missing values, duplicate rows, outliers and malformed emails in synthetic datasets.
 
-## Run
+## Problem
+Errors in incoming datasets can propagate into analytics, reconciliations and operational reports. A scorecard helps identify where remediation should begin.
+
+## Solution
+
+```mermaid
+flowchart LR
+ A[Input dataset] --> B[Validation rules]
+ B --> C[Row-level issues]
+ B --> D[Quality scorecard]
+ C --> E[Review and remediation]
+ D --> E
+```
+
+## Quick start
 ```bash
 python -m pip install -r requirements.txt
 python src/validate.py
 ```
-Outputs a row-level issue log and a quality scorecard. Example data is synthetic.
+
+## Outputs
+A row-level issue log and a data-quality scorecard.
+
+## Design decisions
+Keep rule-level findings available rather than relying on a single aggregate score. A flagged outlier is a candidate for review, not necessarily a mistake.
+
+## Limitations and next steps
+Synthetic data only. Rule thresholds should be reviewed for each dataset. Configurable YAML rules, additional test coverage, and automated explanations are future enhancements.
